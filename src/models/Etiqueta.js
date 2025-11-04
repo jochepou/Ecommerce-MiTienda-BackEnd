@@ -16,6 +16,15 @@ const Etiqueta = sequelize.define('Etiqueta', {
     descripcion: {
         type: DataTypes.STRING,
         allowNull: true
+    },
+
+    idAdmin: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        references: {
+            model: 'admins',
+            key: 'id'
+        }
     }
 
 }, {

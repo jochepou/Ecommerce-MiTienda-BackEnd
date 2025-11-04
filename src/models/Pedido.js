@@ -22,7 +22,7 @@ const Pedido = sequelize.define('Pedido', {
         defaultValue: 'pendiente'
     },
 
-    total: {
+    montoFinal: {
         type: DataTypes.DECIMAL(10, 2),
         allowNull: false
     },
@@ -35,13 +35,12 @@ const Pedido = sequelize.define('Pedido', {
             key: 'id'
         }
     },
-
+    
     idCarrito: {
-        type: DataTypes.INTEGER, // Debe coincidir con idCarrito
-        allowNull: false,
-        unique: true, // asegura relación 1:1,
+        type: DataTypes.INTEGER,
+        allowNull: true,
         references: {
-            model: 'carritos', // Nombre de la TABLA referenciada
+            model: 'carritos',
             key: 'id'
         }
     }

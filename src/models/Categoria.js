@@ -13,6 +13,12 @@ const Categoria = sequelize.define('Categoria', {
         allowNull: false
     },
 
+    activo: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false,
+        defaultValue: true
+    },
+
     descripcion: {
         type: DataTypes.STRING,
         allowNull: true
@@ -24,11 +30,23 @@ const Categoria = sequelize.define('Categoria', {
         validate: {
             isUrl: true // Valida que el valor sea una URL
         }
-    }
+    },
 
+    idAdmin: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        references: {
+            model: 'admins',
+            key: 'id'
+        }
+    }
+    
 }, {
     tableName: 'categorias',
-    timestamps: false
+    timestamps: true,
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+
 });
 
 export default Categoria;

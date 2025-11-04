@@ -34,9 +34,6 @@ const Producto = sequelize.define('Producto', {
     imagen: {
         type: DataTypes.STRING, // URL o nombre de archivo
         allowNull: true,
-        validate: {
-            isUrl: true // si vas a guardar URLs
-        }
     },
 
     estado: {
@@ -77,6 +74,15 @@ const Producto = sequelize.define('Producto', {
         type: DataTypes.BOOLEAN,
         allowNull: false,
         defaultValue: false
+    },
+
+    idAdmin: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        references: {
+            model: 'admins',
+            key: 'id'
+        }
     },
 
     // NUEVOS CAMPOS AGREGADOS (Simulacro 2)

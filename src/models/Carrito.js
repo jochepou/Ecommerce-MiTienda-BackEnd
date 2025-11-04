@@ -7,19 +7,13 @@ const Carrito = sequelize.define('Carrito', {
         type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true,
-        allowNull: false,
-        unique: true
+        // allowNull: false,
+        // unique: true
     },
 
     fecha: {
         type: DataTypes.DATEONLY,
         allowNull: false
-    },
-
-    descuento: {
-        type: DataTypes.DECIMAL(10, 2),
-        allowNull: false,
-        defaultValue: 0.00 // Recomendado si puede ser 0
     },
 
     montoFinal: {
@@ -35,15 +29,6 @@ const Carrito = sequelize.define('Carrito', {
             key: 'id'
         }
     },
-
-    idCupon: {
-        type: DataTypes.INTEGER, // Debe coincidir con idCupon
-        allowNull: true,
-        references: {
-            model: 'cupones', // Nombre de la TABLA referenciada
-            key: 'id'
-        }
-    }
 
 }, {
     tableName: 'carritos',
